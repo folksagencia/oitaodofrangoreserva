@@ -69,6 +69,7 @@ button,input,textarea{font:inherit;color:inherit}
 .blk+.blk{margin-top:.3cqw}
 .blk span{display:block;font-family:'Bebas Neue';font-size:14.6cqw;line-height:1;padding-top:.06em;letter-spacing:.01em;color:#fff}
 .card-bottom{position:absolute;left:8.8cqw;bottom:17cqw;width:62cqw}
+.script span{display:block;white-space:nowrap}
 .script{font-family:'Playfair Display',serif;font-style:italic;font-weight:900;font-size:max(22px,5cqw);line-height:1.02;letter-spacing:-.02em;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.35)}
 .card-rule{height:2px;background:#fff;margin:3.4cqw 0 3.4cqw;opacity:.95}
 .card-row{display:flex;align-items:center;gap:3cqw}
@@ -282,7 +283,8 @@ footer svg{width:28px;height:28px}
   /* textos empilhados a partir de baixo: em telas mais baixas eles não se encostam */
   .card{display:flex;flex-direction:column;justify-content:flex-end;padding:0 0 calc(9cqw + 4px) 8.8cqw}
   .card-title{position:relative;left:auto;top:auto;z-index:1;margin-top:12cqw}
-  .card-bottom{position:relative;left:auto;bottom:auto;z-index:1;margin-top:7cqw}
+  .card-bottom{position:relative;left:auto;bottom:auto;z-index:1;margin-top:7cqw;width:max-content;max-width:84cqw}
+  .script{font-size:min(6cqw,26px)}
 }
 
 /* =========================== TABLET E COMPUTADOR =========================== */
@@ -355,7 +357,7 @@ footer svg{width:28px;height:28px}
       </h1>
     </div>
     <div class="card-bottom">
-      <p class="script">Chama a galera e venha celebrar com a gente!</p>
+      <p class="script"><span>Chama a galera e venha</span> <span>celebrar com a gente!</span></p>
       <div class="card-rule"></div>
       <a class="card-btn" href="#cardapio" data-track="capa_reservar">Faça sua reserva
         <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M5 12l7 7 7-7"/></svg></a>
