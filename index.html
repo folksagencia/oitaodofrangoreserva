@@ -61,7 +61,7 @@ button,input,textarea{font:inherit;color:inherit}
 .card{position:relative;container-type:inline-size;aspect-ratio:3/4;overflow:hidden;background:#2a1d15;color:#fff}
 .card-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0%}
 .card-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,14,20,.55) 0%,rgba(10,14,20,.45) 22%,rgba(10,14,20,.15) 40%,rgba(10,14,20,0) 52%)}
-.card-logo{position:absolute;top:9.5cqw;right:7cqw;width:max(84px,16cqw);height:auto;border-radius:50%;box-shadow:0 0 0 .5cqw var(--navy)}
+.card-logo{position:absolute;top:9.5cqw;right:7cqw;width:max(84px,16cqw);height:auto;border-radius:50%}
 .card-title{position:absolute;left:8.8cqw;top:49cqw}
 .sticker{position:absolute;left:-6cqw;top:-7.4cqw;z-index:2;white-space:nowrap;background:var(--yellow);color:var(--navy);font-family:'Bebas Neue';font-size:max(17px,3.3cqw);line-height:1;padding:1.6cqw 2.6cqw 1.1cqw;border-radius:3cqw;transform:rotate(-5deg)}
 .card-title h1{font-weight:400}
@@ -72,7 +72,7 @@ button,input,textarea{font:inherit;color:inherit}
 .script{font-family:'Playfair Display',serif;font-style:italic;font-weight:900;font-size:max(22px,5cqw);line-height:1.02;letter-spacing:-.02em;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.35)}
 .card-rule{height:2px;background:#fff;margin:3.4cqw 0 3.4cqw;opacity:.95}
 .card-row{display:flex;align-items:center;gap:3cqw}
-.card-btn{display:inline-flex;align-items:center;gap:10px;background:var(--red);color:#fff;text-decoration:none;font-family:'Bebas Neue';font-size:max(22px,4.6cqw);line-height:1;padding:max(14px,2.6cqw) max(20px,4cqw) max(11px,2.1cqw);border-radius:4px}
+.card-btn{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;background:var(--red);color:#fff;text-decoration:none;font-family:'Bebas Neue';font-size:max(22px,4.6cqw);line-height:1;padding:max(14px,2.6cqw) max(20px,4cqw) max(11px,2.1cqw);border-radius:4px}
 .card-btn:active{transform:translateY(1px)}
 .card-btn svg{width:.8em;height:.8em;animation:seta 1.3s ease-in-out infinite}
 @keyframes seta{0%,100%{transform:translateY(-2px)}50%{transform:translateY(5px)}}
@@ -149,6 +149,15 @@ textarea{resize:vertical;min-height:90px}
 .stepper input:focus{box-shadow:none}
 .stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 
+.slots{display:grid;gap:12px}
+.slot-g{display:block;font-family:'Barlow Condensed';font-weight:700;text-transform:uppercase;font-size:.85rem;color:var(--muted);margin-bottom:6px}
+.slot-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.slot{min-height:50px;border:2px solid var(--navy);border-radius:4px;background:#fff;font-family:'Bebas Neue';font-size:1.55rem;line-height:1;color:var(--navy);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;padding-top:3px}
+.slot.on{background:var(--navy);color:#fff}
+.slot-other{font-size:1.3rem}
+.slot-outro{margin-top:10px}
+.slot-outro label{display:block;font-weight:700;font-size:.95rem;color:var(--navy);margin-bottom:6px}
+.invalid .slot{border-color:var(--red)}
 .chips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .chips input{position:absolute;opacity:0;pointer-events:none}
 .chips label{display:flex;align-items:center;justify-content:center;min-height:56px;border:2px solid var(--navy);border-radius:4px;background:#fff;font-family:'Bebas Neue';font-size:1.6rem;color:var(--navy);cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -261,6 +270,16 @@ footer svg{width:28px;height:28px}
 .resumo{display:none}
 .hero-bg{display:none}
 
+/* CELULAR: a capa ocupa a tela inteira na abertura (acima da barra de baixo) */
+@media (max-width:599px){
+  .card{aspect-ratio:auto;height:calc(100vh - 84px - env(safe-area-inset-bottom));height:calc(100svh - 84px - env(safe-area-inset-bottom));min-height:470px}
+  .card-img{object-position:50% 0%}
+  /* textos empilhados a partir de baixo: em telas mais baixas eles não se encostam */
+  .card{display:flex;flex-direction:column;justify-content:flex-end;padding:0 0 calc(9cqw + 4px) 8.8cqw}
+  .card-title{position:relative;left:auto;top:auto;z-index:1;margin-top:12cqw}
+  .card-bottom{position:relative;left:auto;bottom:auto;z-index:1;margin-top:7cqw}
+}
+
 /* =========================== TABLET E COMPUTADOR =========================== */
 /* Mesmo layout do celular: a capa fica inteira (3:4, sem cortar a foto) e a
    própria foto, desfocada, preenche as laterais. O conteúdo segue em coluna. */
@@ -347,7 +366,7 @@ footer svg{width:28px;height:28px}
       <ol class="steps">
         <li class="step">
           <span class="step-n">1</span>
-          <div class="step-txt"><b>Faça sua escolha</b><span>Feijoada, panelada ou Combo Fartura, com data e turno.</span></div>
+          <div class="step-txt"><b>Faça sua escolha</b><span>Feijoada, panelada ou Combo Fartura, com data e horário.</span></div>
           <svg class="step-ico" viewBox="0 0 48 48" fill="none" stroke="#113855" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="26" r="13"/><circle cx="24" cy="26" r="7"/><path d="M5 10v9a3 3 0 0 0 3 3v16M8 10v9M11 10v9a3 3 0 0 1-3 3"/><path d="M43 38V10c-3 2-5 6-5 12h5"/></svg>
         </li>
         <li class="step">
@@ -397,18 +416,15 @@ footer svg{width:28px;height:28px}
             <div class="cal-out" id="calOut">Toque em uma data disponível.</div>
             <div class="err" id="dataErr">Escolha uma data disponível no calendário.</div>
           </div>
-          <div class="field" id="f-turno">
-            <label>Turno</label>
-            <div class="chips">
-              <input type="radio" name="turno" id="t-almoco" value="Almoço"><label for="t-almoco" data-track="turno" data-track-d="almoco">Almoço</label>
-              <input type="radio" name="turno" id="t-jantar" value="Jantar"><label for="t-jantar" data-track="turno" data-track-d="jantar">Jantar</label>
-            </div>
-            <div class="err">Escolha almoço ou jantar.</div>
-          </div>
           <div class="field" id="f-hora">
-            <label for="hora">Horário de chegada</label>
-            <input id="hora" type="time">
-            <div class="err">Informe o horário de chegada.</div>
+            <label>Horário de chegada</label>
+            <div class="slots" id="slots"></div>
+            <div class="slot-outro" id="slotOutro" hidden>
+              <label for="horaOutro">Digite o horário</label>
+              <input id="horaOutro" type="time">
+            </div>
+            <input type="hidden" id="hora">
+            <div class="err">Toque no horário de chegada da turma.</div>
           </div>
           </div>
         </div>
@@ -461,7 +477,7 @@ footer svg{width:28px;height:28px}
         <div class="r-line"><span>Cardápio</span><b id="rsOpcao">Escolha ao lado</b></div>
         <div class="r-line"><span id="rsQtdL">Pessoas</span><b id="rsQtd">—</b></div>
         <div class="r-line"><span>Data</span><b id="rsData">—</b></div>
-        <div class="r-line"><span>Turno</span><b id="rsTurno">—</b></div>
+        <div class="r-line"><span>Chegada</span><b id="rsTurno">—</b></div>
         <div class="r-pay">
           <div class="r-pay-l" id="rsSinalL">Sinal no Pix</div>
           <div class="r-pay-v" id="rsSinal">R$ 0,00</div>
@@ -1813,6 +1829,12 @@ var CONFIG = {
   PESSOAS_POR_COMBO: 0,          // quantas pessoas cada Combo Fartura ocupa (0 = não conta)
   MENOR_GRUPO: 10,               // abaixo disso de vaga, o dia aparece como lotado
 
+  // Horários de chegada sugeridos (o cliente também pode digitar outro)
+  HORARIOS: {
+    'Almoço': ['11:00', '11:30', '12:00', '12:30', '13:00', '13:30'],
+    'Jantar': ['18:00', '18:30', '19:00', '19:30', '20:00', '20:30']
+  },
+
   // Fotos dos pratos: caminho ou URL. Vazio = item sem foto.
   FOTOS: { feijoada: '', panelada: '', combo: '' },
 
@@ -1964,7 +1986,7 @@ var CONFIG = {
   }
   function initCal(){
     var min = minData();
-    $('#antecedenciaAviso').innerHTML = '<span>Reservas com <b>no mínimo '+CONFIG.ANTECEDENCIA_DIAS+' dias de antecedência</b>. A primeira data disponível é <b>'+fmtLonga(iso(min))+'</b>. '+(CONFIG.DATA_FINAL ? 'Reservas disponíveis até '+fmtLonga(CONFIG.DATA_FINAL).replace(/^[^,]+, /,'')+'.' : '')+'</span>';
+    $('#antecedenciaAviso').innerHTML = '<span>Reservas com <b>no mínimo '+CONFIG.ANTECEDENCIA_DIAS+' dias de antecedência</b>. A primeira data disponível é <b>'+fmtLonga(iso(min))+'</b>. </span>';
     renderCal();
     carregarLotadas();
     $('#cal').addEventListener('click', function(e){
@@ -2063,9 +2085,9 @@ var CONFIG = {
 
   function resumo(){
     if (!document.getElementById('rsOpcao')) return;
-    var s = $('#data').value, t = turno(), h = $('#hora').value;
+    var s = $('#data').value, h = $('#hora').value;
     $('#rsData').textContent = s ? fmtData(s) : '—';
-    $('#rsTurno').textContent = t ? (t + (h ? ' · ' + h : '')) : (h || '—');
+    $('#rsTurno').textContent = h || '—';
     if (!produto){ $('#rsOpcao').textContent = 'Escolha ao lado'; $('#rsQtd').textContent = '—'; $('#rsSinal').textContent = 'R$ 0,00'; $('#rsTotal').hidden = true; return; }
     var q = parseInt($('#qtd').value,10) || 0, c = calcular(produto, q);
     $('#rsOpcao').textContent = produto.nome;
@@ -2092,7 +2114,6 @@ var CONFIG = {
     if (v.length > 2) return v.replace(/(\d{2})(\d{0,5})/,'($1) $2');
     return v.length ? '('+v : v;
   }
-  function turno(){ var t = document.querySelector('input[name=turno]:checked'); return t ? t.value : ''; }
   function marca(id, ok){ $(id).classList.toggle('invalid', !ok); return ok; }
 
   function validar(){
@@ -2106,7 +2127,6 @@ var CONFIG = {
     var d = $('#data').value;
     ok = chk($('#f-data'), marca('#f-data', !!d && dataLivre(d) && lotadas.indexOf(d) === -1 && cabe())) && ok;
     if (d && !cabe()) mostrarData();
-    ok = chk($('#f-turno'), marca('#f-turno', !!turno())) && ok;
     ok = chk($('#f-hora'), marca('#f-hora', /^\d{2}:\d{2}$/.test($('#hora').value))) && ok;
     ok = chk($('#f-nome'), marca('#f-nome', $('#nome').value.trim().split(/\s+/).length >= 2)) && ok;
     var f = $('#whats').value.replace(/\D/g,'');
@@ -2130,7 +2150,7 @@ var CONFIG = {
     if (!validar()) return;
     var q = parseInt($('#qtd').value,10);
     var dados = {
-      opcao: produto.id, quantidade: q, data: $('#data').value, turno: turno(), horario: $('#hora').value,
+      opcao: produto.id, quantidade: q, data: $('#data').value, horario: $('#hora').value,
       nome: $('#nome').value.trim(), whatsapp: $('#whats').value.trim(), email: $('#email').value.trim(),
       empresa: $('#empresa').value.trim(), observacoes: $('#obs').value.trim(), site: $('#site').value, origem: location.href
     };
@@ -2161,13 +2181,13 @@ var CONFIG = {
     desenharQR(pix, $('#qrCanvas'));
     var linhas = [
       ['Cardápio', p.nome], [p.porPessoa ? 'Pessoas' : 'Combos', d.quantidade],
-      ['Data', fmtData(d.data)], ['Turno', d.turno + ' · ' + d.horario],
+      ['Data', fmtData(d.data)], ['Chegada', d.horario],
       ['Responsável', d.nome], ['Total', brl(res.total)], ['Restante no dia', brl(resto)]
     ];
     $('#rLines').innerHTML = linhas.map(function(l){ return '<div class="c-line"><span>'+l[0]+'</span><span class="dots"></span><b>'+esc(l[1])+'</b></div>'; }).join('');
     $('#cTest').style.display = teste ? 'block' : 'none';
     var txt = 'Olá! Segue o comprovante do sinal da minha confra.\n\nComanda: '+res.codigo+'\nCardápio: '+p.nome+' ('+d.quantidade+(p.porPessoa?' pessoas':' combo(s)')+')\n'+
-      'Data: '+fmtData(d.data)+' · '+d.turno+' · '+d.horario+'\nNome: '+d.nome+'\nSinal: '+brl(res.sinal);
+      'Data: '+fmtData(d.data)+' · chegada '+d.horario+'\nNome: '+d.nome+'\nSinal: '+brl(res.sinal);
     $('#btnWa').href = 'https://wa.me/'+CONFIG.WHATSAPP+'?text='+encodeURIComponent(txt);
     $('#btnWa').setAttribute('data-track-d', res.codigo);
     if (!teste){ track('reserva','reserva_enviada',res.codigo); track('pix','pix_exibido',res.codigo,true); }
@@ -2214,8 +2234,25 @@ var CONFIG = {
     el.addEventListener(ev, function(){ var f = el.closest('.field, .q'); if (f) f.classList.remove('invalid'); });
   });
   $('#form').addEventListener('submit', function(e){ e.preventDefault(); enviar(); });
-  document.querySelectorAll('input[name=turno]').forEach(function(r){ r.addEventListener('change', resumo); });
-  $('#hora').addEventListener('input', resumo);
+  // Horário de chegada: toque rápido nos horários sugeridos ou "Outro horário"
+  (function(){
+    var box = $('#slots'), h = '';
+    Object.keys(CONFIG.HORARIOS).forEach(function(grupo){
+      h += '<div class="slot-group"><span class="slot-g">'+grupo+'</span><div class="slot-row">' +
+        CONFIG.HORARIOS[grupo].map(function(x){ return '<button type="button" class="slot" data-h="'+x+'" data-track="horario" data-track-d="'+x+'">'+x+'</button>'; }).join('') +
+        '</div></div>';
+    });
+    h += '<button type="button" class="slot slot-other" data-h="outro" data-track="horario" data-track-d="outro">Outro horário</button>';
+    box.innerHTML = h;
+    box.addEventListener('click', function(e){
+      var b = e.target.closest('.slot'); if (!b) return;
+      box.querySelectorAll('.slot').forEach(function(x){ x.classList.toggle('on', x === b); });
+      if (b.dataset.h === 'outro'){ $('#slotOutro').hidden = false; $('#hora').value = $('#horaOutro').value; $('#horaOutro').focus(); }
+      else { $('#slotOutro').hidden = true; $('#hora').value = b.dataset.h; }
+      $('#f-hora').classList.remove('invalid'); resumo();
+    });
+    $('#horaOutro').addEventListener('input', function(){ $('#hora').value = this.value; $('#f-hora').classList.remove('invalid'); resumo(); });
+  })();
   $('#btnResumo').addEventListener('click', function(){ $('#btnSubmit').click(); });
   $('#btnSubmit').addEventListener('click', function(){
     if (!produto){ $('#cardapio').scrollIntoView({behavior:'smooth'}); $('#menuErr').style.display = 'block'; return; }
@@ -2230,7 +2267,7 @@ var CONFIG = {
       num_items: ultima.qtd, order_id: ultima.codigo, valor_total_confra: ultima.total }, ultima.codigo);
   });
   $('#btnNova').addEventListener('click', function(){
-    $('#form').reset(); produto = null; $('#data').value = '';
+    $('#form').reset(); produto = null; $('#data').value = ''; $('#hora').value = ''; document.querySelectorAll('.slot').forEach(function(x){ x.classList.remove('on'); }); $('#slotOutro').hidden = true;
     document.querySelectorAll('.item').forEach(function(el){ el.classList.remove('on'); });
     renderCal(); $('#calOut').textContent = 'Toque em uma data disponível.'; $('#calOut').classList.remove('alert'); carregarLotadas();
     $('#barL').textContent = 'Escolha o cardápio'; $('#barV').textContent = 'R$ 0,00'; $('#barS').textContent = '';
