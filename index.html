@@ -106,7 +106,9 @@ button,input,textarea{font:inherit;color:inherit}
 .item-name{font-family:'Bebas Neue';font-size:1.95rem;line-height:1;color:var(--navy)}
 .dots{flex:1;border-bottom:3px dotted currentColor;opacity:.35;transform:translateY(-6px);min-width:12px;color:var(--navy)}
 .item-price{font-family:'Bebas Neue';font-size:2rem;line-height:1;color:var(--red);white-space:nowrap}
-.item-unit{display:block;text-align:right;font-family:'Barlow Condensed';font-weight:700;font-size:.85rem;text-transform:uppercase;color:var(--navy)}
+.item-pricebox{flex:none;text-align:right}
+.item-price{display:block}
+.item-unit{display:block;margin-top:3px;text-align:right;font-family:'Barlow Condensed';font-weight:700;font-size:.85rem;text-transform:uppercase;color:var(--navy)}
 .item-desc{font-size:.98rem;margin-top:4px}
 .item-rule{display:inline-block;margin-top:10px;font-family:'Barlow Condensed';font-weight:700;font-size:.88rem;text-transform:uppercase;color:var(--navy);border:2px solid var(--navy);padding:2px 8px 1px}
 .item-tag{display:none;position:absolute;bottom:-3px;right:-3px;background:var(--yellow);color:var(--navy);font-family:'Bebas Neue';font-size:1.1rem;line-height:1;padding:6px 10px 4px}
@@ -2055,8 +2057,8 @@ var CONFIG = {
     CONFIG.PRODUTOS.forEach(function(p){
       var foto = CONFIG.FOTOS[p.id];
       html += '<label class="item" data-id="'+p.id+'"><input type="radio" name="opcao" value="'+p.id+'"><span class="mark">'+CHECK+'</span><span class="item-tag">Escolhido</span>'+
-        '<div class="row"><span class="item-name">'+p.nome+'</span><span class="dots"></span><span class="item-price">'+brl(p.preco)+'</span></div>'+
-        '<span class="item-unit">'+(p.porPessoa ? 'por pessoa' : 'por combo')+'</span>'+
+        '<div class="row"><span class="item-name">'+p.nome+'</span><span class="dots"></span>'+
+        '<span class="item-pricebox"><span class="item-price">'+brl(p.preco)+'</span><span class="item-unit">'+(p.porPessoa ? 'por pessoa' : 'por combo')+'</span></span></div>'+
         '<p class="item-desc">'+p.desc+'</p>'+
         '<span class="item-rule">'+p.regra+'</span>'+
         (foto ? '<div class="item-photo"><img src="'+foto+'" alt="'+p.nome+'" loading="lazy"></div>' : '')+
