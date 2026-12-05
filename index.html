@@ -272,7 +272,7 @@ footer svg{width:28px;height:28px}
 
 /* CELULAR: a capa ocupa a tela inteira na abertura (acima da barra de baixo) */
 @media (max-width:599px){
-  .card{aspect-ratio:auto;height:calc(100vh - 84px - env(safe-area-inset-bottom));height:calc(100svh - 84px - env(safe-area-inset-bottom));min-height:470px}
+  .card{aspect-ratio:auto;height:calc(100svh - 84px - env(safe-area-inset-bottom));height:var(--capa-h, calc(100svh - 84px - env(safe-area-inset-bottom)));min-height:470px}
   .card-img{object-position:50% 0%}
   /* textos empilhados a partir de baixo: em telas mais baixas eles não se encostam */
   .card{display:flex;flex-direction:column;justify-content:flex-end;padding:0 0 calc(9cqw + 4px) 8.8cqw}
@@ -2214,6 +2214,20 @@ var CONFIG = {
 
   /* ---------- Início ---------- */
   var bg = document.querySelector('.hero-bg'); if (bg && window.matchMedia('(min-width: 600px) and (max-width: 959px)').matches) bg.src = document.querySelector('.card-img').src;
+  // Capa do celular com altura FIXA: medida uma vez ao abrir. Quando a barra do navegador
+  // some/aparece ao rolar, a capa não muda de tamanho (a foto não se mexe).
+  (function(){
+    var larg = 0;
+    function fixarCapa(){
+      if (window.innerWidth === larg) return;              // só recalcula se a largura mudar (girar o celular)
+      larg = window.innerWidth;
+      var bar = document.getElementById('bar');
+      var h = Math.max(470, window.innerHeight - (bar ? bar.offsetHeight : 84));
+      document.documentElement.style.setProperty('--capa-h', h + 'px');
+    }
+    fixarCapa();
+    window.addEventListener('resize', fixarCapa);
+  })();
   track('acesso','pagina', location.pathname);
   $('#waFloat').href = 'https://wa.me/'+CONFIG.WHATSAPP+'?text='+encodeURIComponent('Olá! Quero saber mais sobre a confra no Oitão.');
   renderMenu();
