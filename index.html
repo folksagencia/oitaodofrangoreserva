@@ -274,6 +274,9 @@ footer svg{width:28px;height:28px}
 @media (max-width:599px){
   .card{aspect-ratio:auto;height:calc(100svh - 84px - env(safe-area-inset-bottom));height:var(--capa-h, calc(100svh - 84px - env(safe-area-inset-bottom)));min-height:470px}
   .card-img{object-position:50% 0%}
+  /* cardápio: sem os pontinhos entre o nome e o preço */
+  .item .dots{display:none}
+  .item .row{justify-content:space-between;gap:12px}
   /* textos empilhados a partir de baixo: em telas mais baixas eles não se encostam */
   .card{display:flex;flex-direction:column;justify-content:flex-end;padding:0 0 calc(9cqw + 4px) 8.8cqw}
   .card-title{position:relative;left:auto;top:auto;z-index:1;margin-top:12cqw}
